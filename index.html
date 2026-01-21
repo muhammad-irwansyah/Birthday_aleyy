@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css?family=Indie+Flower" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Amatic+SC" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>HAPPY BIRTHDAY ALYSSHA</title>
+</head>
+
+<body class="page-index">
+    <div class="card">
+        <div class="imgBox">
+            <div class="bark"></div>
+            <img src="pict/ica cover.png">
+        </div>
+        <div class="details">
+            <h4 class="color1">Happy Birthday babee</h4>
+            <h4 class="color2">aleyyyyy</h4>
+            <p>Yeayyy sweet seventeen,</p>
+            <p> Cieee punyaa ktp</p>
+            <p>Semogaaa semua keinginan kamuu</p>
+            <p>terkabull aamiin, dann kamu sehat selalu</p>
+            <p>semogaa kasih sayangmu kepadaku</p>
+            <p>Mengalahkan murka mu</p>
+            <p>becandaaaaaaa</p>
+
+            <p>jan lupain aku ya:)</p>
+            <p class="text-right">i love u sooo muchh </p>
+            <p class="text-right">Iwang</p>
+
+            <a href="polaroid.html" class="btn-polaroid">📸 pict
+            </a>
+        </div>
+        
+    </div>
+    <script src="script.js"></script>
+        <audio autoplay loop muted id="bgMusic">
+        <source src="sound card/HAPPY BIRTHDAY TO YOU _ PIANO INSTRUMENTAL _ BEST HAPPY BITHDAY MUSIC 2021 [nAw2ooeubSQ].mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const music = document.getElementById("bgMusic");
+        music.volume = 0;
+        music.muted = false;
+        music.play();
+
+        let vol = 0;
+        const fade = setInterval(() => {
+        if (vol < 0.6) {
+        vol += 0.05;
+        music.volume = vol;
+        } else {
+        clearInterval(fade);
+        }
+        }, 300);
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kenangan Kita</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="page-polaroid">
+    <h2 class="polaroid-title">Our Little Memories 🤍</h2>
+    <div class="polaroid-wrap">
+    
+        <div class="polaroid">
+            <img src="pict/awal.jpeg">
+            
+        </div>
+
+        <div class="polaroid">
+            <img src="pict/buku.jpeg">
+            
+        </div>
+
+        <div class="polaroid">
+            <img src="pict/bunga.jpeg">
+            
+        </div>
+
+        <div class="polaroid">
+            <img src="pict/batik.jpeg">
+            
+        </div>
+
+        <div class="polaroid">
+            <img src="pict/ceneh.jpg">
+           
+        </div>
+
+        <div class="polaroid">
+            <img src="pict/kaca.jpeg">
+            
+        </div>
+
+        <div class="polaroid">
+            <img src="pict/90s.jpeg">
+            
+        </div>
+
+        <div class="polaroid">
+            <img src="pict/merah2.jpeg">
+            
+        </div>
+
+        <div class="polaroid">
+            <img src="pict/miror.jpeg">
+            
+        </div>
+
+    </div>
+
+    <!-- TOMBOL KEMBALI -->
+    <a href="index.html" class="back-btn">
+        ← Kembali ke Kartu
+    </a>
+        <audio autoplay loop muted id="bgMusic">
+        <source src="sound polar/Perunggu - Ini Abadi (Video Lirik) [qQDaxjLReck] (1).mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const music = document.getElementById("bgMusic");
+        music.volume = 0;
+        music.muted = false;
+        music.play();
+
+        let vol = 0;
+        const fade = setInterval(() => {
+        if (vol < 0.6) {
+        vol += 0.05;
+        music.volume = vol;
+        } else {
+        clearInterval(fade);
+        }
+        }, 300);
+    </script>
+</body>
+</html>

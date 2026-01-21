@@ -1,0 +1,366 @@
+@import url('https://fonts.googleapis.com/css?family=Indie+Flower');
+@import url('https://fonts.googleapis.com/css?family=Amatic+SC');
+
+/* ======================
+   GLOBAL
+   ====================== */
+body {
+    font-family: 'Indie Flower', cursive;
+    background: #F8C8DC;
+    margin: 0;
+    padding: 0;
+    animation: pageFade 1s ease;
+}
+
+@keyframes pageFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+
+}
+
+::selection {
+    background: transparent;
+}
+
+h4 {
+    font-size: 26px;
+    line-height: 1px;
+    font-family: 'Amatic SC', cursive;
+}
+
+.color1 { color:#1BBC9B; }
+.color2 { color:#C0392B; }
+
+/* ======================
+   CARD (INDEX)
+   ====================== */
+.card {
+    color: #013243;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300px;
+    height: 400px;
+    background: #e0e1dc;
+    transform-style: preserve-3d;
+    transform: translate(-50%, -50%) perspective(2000px);
+    box-shadow: inset 300px 0 50px rgba(0,0,0,.5),
+                20px 0 60px rgba(0,0,0,.5);
+    transition: 1s;
+}
+
+.card:hover {
+    transform: translate(-50%, -50%) perspective(2000px)
+               rotate(15deg) scale(1.2);
+    box-shadow: inset 20px 0 50px rgba(0,0,0,.5),
+                0 10px 100px rgba(0,0,0,.5);
+}
+
+.card::before,
+.card::after {
+    content:'';
+    position: absolute;
+    background: #BAC1BA;
+}
+
+.card::before {
+    top: -5px;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    transform: skewX(-45deg);
+}
+
+.card::after {
+    top: 0;
+    right: -5px;
+    width: 5px;
+    height: 100%;
+    background: #92A29C;
+    transform: skewY(-45deg);
+}
+
+.card .imgBox {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-origin: left;
+    transition: .7s;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.card .imgBox img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.card .bark {
+    position: absolute;
+    inset: 0;
+    background: #e0e1dc;
+    opacity: 0;
+    transition: .7s;
+}
+
+.card:hover .imgBox {
+    transform: rotateY(-135deg);
+}
+
+.card:hover .bark {
+    opacity: 1;
+}
+
+.card .details {
+    position: absolute;
+    inset: 0;
+    padding: 0 10px;
+    margin-top: 70px;
+    z-index: -1;
+}
+
+.card .details p {
+    font-size: 15px;
+    line-height: 5px;
+    transform: rotate(-10deg);
+    padding-left: 20px;
+}
+
+.card .details h4 {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+/* ======================
+   BUTTON (INDEX)
+   ====================== */
+
+.btn-polaroid {
+    display: block;
+    width: fit-content;
+    margin: 20px auto 0;
+    padding: 8px 16px;
+    background: #1BBC9B;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 14px;
+
+    opacity: 0;
+    transform: translateY(10px);
+    transition: 0.6s ease;
+    pointer-events: none;
+}
+
+.card:hover .btn-polaroid {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* ======================
+   POLAROID PAGE
+   ====================== */
+.page-polaroid {
+    padding: 40px 20px;
+    text-align: center;
+    background: #ffd6e5; /* soft pink */
+    min-height: 100vh;
+}
+
+.page-polaroid .polaroid-title {
+    font-family: 'Amatic SC', cursive;
+    font-size: 42px;
+    margin: 0 auto 40px;
+    color: #C0392B;
+    letter-spacing: 2px;
+    text-align: center;
+    width: 100%;
+    max-width: 650px;
+
+    animation: titleFade 1s ease;
+}
+
+@keyframes titleFade {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-polaroid .polaroid-wrap {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 650px;
+    margin: 0 auto;
+    justify-items: center;
+}
+
+
+.page-polaroid .polaroid {
+    background: #fff;
+    padding: 10px 10px 30px;
+    width: 180px;
+    box-shadow: 0 10px 20px rgba(0,0,0,.25);
+    opacity: 0;
+
+    --rot: 0deg;
+    animation: polaroidDrop 0.8s ease forwards;
+    transition: transform .3s, box-shadow .3s;
+}
+
+.page-polaroid .polaroid:hover {
+    transform: translateY(-6px) rotate(var(--rot)) scale(1.05);
+    box-shadow: 0 15px 30px rgba(0,0,0,.3);
+}
+.page-polaroid .polaroid img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.page-polaroid .polaroid p {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+
+@keyframes polaroidDrop {
+    0% {
+        opacity: 0;
+        transform: translateY(-90px) rotate(-6deg);
+    }
+    70% {
+        opacity: 1;
+        transform: translateY(12px) rotate(3deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotate(var(--rot));
+    }
+}
+
+.page-polaroid .back-btn {
+    margin: 50px auto 0;
+    display: inline-block;
+    padding: 10px 22px;
+    background: #C0392B;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 25px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.page-polaroid .back-btn:hover {
+    background: #a93226;
+    transform: scale(1.05);
+}
+
+
+.page-polaroid .polaroid:nth-child(1) { animation-delay: .1s; --rot: -3deg; }
+.page-polaroid .polaroid:nth-child(2) { animation-delay: .25s; --rot: 2deg; }
+.page-polaroid .polaroid:nth-child(3) { animation-delay: .4s; --rot: -1deg; }
+.page-polaroid .polaroid:nth-child(4) { animation-delay: .55s; --rot: 2deg; }
+.page-polaroid .polaroid:nth-child(5) { animation-delay: .7s; --rot: -2deg; }
+.page-polaroid .polaroid:nth-child(6) { animation-delay: .85s; --rot: 1deg; }
+.page-polaroid .polaroid:nth-child(7) { animation-delay: 1s; --rot: -2deg; }
+.page-polaroid .polaroid:nth-child(8) { animation-delay: 1.15s; --rot: 3deg; }
+.page-polaroid .polaroid:nth-child(9) { animation-delay: 1.3s; --rot: -1deg; }
+
+/* =========================
+   RESPONSIVE GLOBAL
+   Berlaku untuk index & polaroid
+========================= */
+
+/* TABLET */
+@media (max-width: 768px) {
+
+    /* INDEX */
+    .page-index {
+        padding: 30px 15px;
+    }
+
+    .page-index h1,
+    .page-index .title {
+        font-size: 32px;
+        line-height: 1.2;
+        text-align: center;
+    }
+
+    .page-index .btn,
+    .page-index .next-btn {
+        font-size: 14px;
+        padding: 10px 22px;
+    }
+
+    /* POLAROID */
+    .page-polaroid {
+        padding: 30px 15px;
+    }
+
+    .page-polaroid .polaroid-title {
+        font-size: 34px;
+        margin-bottom: 30px;
+    }
+
+    .page-polaroid .polaroid-wrap {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .page-polaroid .polaroid {
+        width: 160px;
+    }
+
+    .page-polaroid .polaroid img {
+        height: 160px;
+    }
+}
+
+
+/* MOBILE */
+@media (max-width: 480px) {
+
+    /* INDEX */
+    .page-index h1,
+    .page-index .title {
+        font-size: 26px;
+    }
+
+    .page-index p {
+        font-size: 14px;
+    }
+
+    /* POLAROID */
+    .page-polaroid .polaroid-title {
+        font-size: 28px;
+    }
+
+    .page-polaroid .polaroid-wrap {
+        grid-template-columns: 1fr;
+    }
+
+    .page-polaroid .polaroid {
+        width: 180px;
+    }
+
+    .page-polaroid .polaroid img {
+        height: 180px;
+    }
+
+    .page-polaroid .back-btn {
+        font-size: 13px;
+        padding: 9px 20px;
+    }
+}
